@@ -1,5 +1,5 @@
 [versions]
-android-compileSdk = "37"
+android-compileSdk = "37.1"
 android-minSdk = "24"
 android-plugin = "9.5.3"
 android-targetSdk = "37"

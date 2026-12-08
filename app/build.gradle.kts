@@ -11,7 +11,16 @@ kotlin {
 
 android {
 	namespace = "nl.ndat.tvlauncher"
-	compileSdk = libs.versions.android.compileSdk.get().toInt()
+
+	compileSdk {
+		val levels = libs.versions.android.compileSdk.get().split('.', limit = 2)
+		val major = levels.first().toInt()
+		val minor = levels.getOrNull(1)?.toInt()
+
+		version = release(major) {
+			minorApiLevel = minor?.takeIf { it != 0 }
+		}
+	}
 
 	defaultConfig {
 		minSdk = libs.versions.android.minSdk.get().toInt()
